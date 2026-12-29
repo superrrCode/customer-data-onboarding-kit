@@ -1,0 +1,33 @@
+dataset: returns
+description: Product returns, pulled from the retailer's paginated REST API.
+load_order: 40
+file_patterns: ["returns*.jsonl", "returns*.csv"]
+primary_key: [return_id]
+api:
+  path: /v1/returns
+  page_size: 50
+columns:
+  return_id:
+    type: string
+    required: true
+    pattern: '^R-\d{6}$'
+  order_id:
+    type: integer
+    required: true
+  returned_on:
+    type: date
+    required: true
+    formats: ["%Y-%m-%d"]
+  reason:
+    type: string
+    required: true
+    lowercase: true
+    allowed: [damaged, wrong_item, changed_mind, late_delivery, other]
+  refund_amount:
+    type: decimal
+    scale: 2
+    required: true
+    min: 0
+foreign_keys:
+  - column: order_id
+    references: orders.order_id

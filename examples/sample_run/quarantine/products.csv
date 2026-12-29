@@ -1,0 +1,9 @@
+source_file,row_type,row_number,reason_codes,details,sku,name,category,unit_price,active,launched_on
+products.parquet,record,9,OUT_OF_RANGE,unit_price: -19.99 is below the minimum 0,LP-10009,Slate Cedar Planter,outdoor,-19.99,True,2020-09-13
+products.parquet,record,47,MISSING_REQUIRED,sku: required but empty,,Ember Brass Lamp,furniture,318.39,False,2021-01-20
+products.parquet,record,75,NOT_ALLOWED,"category: 'lamps' is not one of ['furniture', 'lighting', 'textiles', 'kitchen', 'decor', 'outdoor']",LP-10075,Ember Glass Carafe,lamps,54.6,True,2025-11-17
+products.parquet,record,77,MISSING_REQUIRED,sku: required but empty,,Harbour Cotton Cushion,decor,1069.22,True,2024-12-21
+products.parquet,record,240,NOT_ALLOWED,"category: 'misc' is not one of ['furniture', 'lighting', 'textiles', 'kitchen', 'decor', 'outdoor']",LP-10240,Harbour Brass Lamp,misc,582.27,True,2019-09-05
+products.parquet,record,301,DUPLICATE_KEY,sku=LP-10105 also used earlier in this file (row 105) with different values,LP-10105,Harbour Ceramic Vase,decor,349.6,True,2025-08-25
+products.parquet,record,302,DUPLICATE_KEY,sku=LP-10195 also used earlier in this file (row 195) with different values,LP-10195,Slate Cedar Planter,outdoor,544.8,True,2019-02-06
+products_addendum.json,record,8,BAD_TYPE,"active: expected yes/no or true/false, got 'maybe'",LP-20008,Winter Wool Rug,decor,158.22,maybe,2026-12-15

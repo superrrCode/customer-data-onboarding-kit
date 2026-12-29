@@ -1,0 +1,49 @@
+{
+  "customers": {
+    "rows_read": 1062,
+    "MISSING_REQUIRED": 9,
+    "BAD_FORMAT": 3,
+    "BAD_DATE": 7,
+    "NOT_ALLOWED": 3,
+    "DUPLICATE_KEY": 4,
+    "exact_duplicates": 3,
+    "updated_rows": 5,
+    "rows_in_table": 1028
+  },
+  "orders": {
+    "rows_read": 3009,
+    "BAD_RECORD": 1,
+    "BAD_TYPE": 5,
+    "OUT_OF_RANGE": 3,
+    "NOT_ALLOWED": 3,
+    "MISSING_REQUIRED": 3,
+    "BAD_DATE": 2,
+    "DUPLICATE_KEY": 3,
+    "exact_duplicates": 5,
+    "orphan_customer_refs": 7,
+    "rows_in_table": 2984
+  },
+  "products": {
+    "rows_read": 322,
+    "MISSING_REQUIRED": 2,
+    "OUT_OF_RANGE": 1,
+    "NOT_ALLOWED": 2,
+    "DUPLICATE_KEY": 2,
+    "BAD_TYPE": 1,
+    "exact_duplicates": 0,
+    "updated_rows": 2,
+    "rows_in_table": 312
+  },
+  "returns": {
+    "rows_read": 420,
+    "NOT_ALLOWED": 2,
+    "MISSING_REQUIRED": 2,
+    "BAD_DATE": 1,
+    "exact_duplicates": 0,
+    "rows_in_table": 415
+  },
+  "files": {
+    "duplicate_content": 1,
+    "unrecognized": 1
+  }
+}

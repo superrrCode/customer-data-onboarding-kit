@@ -1,0 +1,21 @@
+source_file,row_type,row_number,reason_codes,details,order_id,customer_id,ordered_at,amount,currency,status,items_count
+orders_2026-12.jsonl,line,6,BAD_TYPE,"amount: expected a number like 49.90, got 'twelve'",500006,10050,2026-12-15T04:59:00Z,twelve,EUR,shipped,4
+orders_2026-12.jsonl,line,110,BAD_TYPE,"amount: expected a number like 49.90, got 'abc'",500110,10027,2026-12-15T23:05:00Z,abc,EUR,shipped,3
+orders_2026-12.jsonl,line,137,NOT_ALLOWED,"status: 'lost' is not one of ['placed', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']",500137,20211,2026-12-16T11:11:00Z,134.62,GBP,lost,1
+orders_2026-12.jsonl,line,306,OUT_OF_RANGE,amount: -351.33 is below the minimum 0,500306,10112,2026-12-14T18:53:00Z,-351.33,INR,refunded,5
+orders_2026-12.jsonl,line,803,BAD_TYPE,"amount: expected a number like 49.90, got '12,50'",500803,10084,2026-12-15T21:35:00Z,"12,50",usd,cancelled,5
+orders_2026-12.jsonl,line,1234,BAD_RECORD,invalid JSON: Expecting property name enclosed in double quotes at column 98,,,,,,,
+orders_2026-12.jsonl,line,1372,NOT_ALLOWED,"status: 'pending_review' is not one of ['placed', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']",501371,10074,2026-12-25T03:47:00Z,429.12,USD,pending_review,6
+orders_2026-12.jsonl,line,1401,BAD_TYPE,"amount: expected a number, got a nested object, got {'value': 3}",501400,10686,2026-12-19T14:17:00Z,{'value': 3},GBP,delivered,5
+orders_2026-12.jsonl,line,1587,MISSING_REQUIRED,ordered_at: required but empty,501586,10235,,672.06,GBP,cancelled,1
+orders_2026-12.jsonl,line,1631,BAD_DATE,"ordered_at: expected a date and time like 2026-12-01T14:30:00Z, got '2026-12-32T10:00:00Z'",501630,10360,2026-12-32T10:00:00Z,411.69,INR,Shipped,2
+orders_2026-12.jsonl,line,1739,NOT_ALLOWED,"status: 'shipped?' is not one of ['placed', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']",501738,20135,2026-12-08T02:28:00Z,375.74,USD,shipped?,1
+orders_2026-12.jsonl,line,2020,BAD_TYPE,"items_count: expected a whole number, got '2.5'",502019,10748,2026-12-08T21:54:00Z,672.92,GBP,delivered,2.5
+orders_2026-12.jsonl,line,2115,OUT_OF_RANGE,amount: -282.57 is below the minimum 0,502114,10717,2026-12-06T17:38:00Z,-282.57,GBP,Shipped,4
+orders_2026-12.jsonl,line,2225,BAD_DATE,"ordered_at: expected a date and time like 2026-12-01T14:30:00Z, got 'last tuesday'",502224,10193,last tuesday,261.05,EUR,delivered,2
+orders_2026-12.jsonl,line,2645,OUT_OF_RANGE,amount: -213.87 is below the minimum 0,502644,10624,2026-12-25T19:32:00Z,-213.87,GBP,refunded,5
+orders_2026-12.jsonl,line,2939,MISSING_REQUIRED,ordered_at: required but empty,502938,10476,,800.2,USD,refunded,4
+orders_2026-12.jsonl,line,2986,MISSING_REQUIRED,ordered_at: required but empty,502985,10792,,668.64,usd,paid,1
+orders_2026-12.jsonl,line,3002,DUPLICATE_KEY,order_id=501549 also used earlier in this file (row 1550) with different values,501549,10579,2026-12-09T03:15:00Z,653.82,usd,cancelled,4
+orders_2026-12.jsonl,line,3003,DUPLICATE_KEY,order_id=501252 also used earlier in this file (row 1253) with different values,501252,10080,2026-12-27T15:38:00Z,125.67,GBP,cancelled,1
+orders_2026-12.jsonl,line,3004,DUPLICATE_KEY,order_id=501934 also used earlier in this file (row 1935) with different values,501934,10137,2026-12-22T01:28:00Z,466.66,EUR,cancelled,5

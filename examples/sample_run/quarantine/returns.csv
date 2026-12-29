@@ -1,0 +1,6 @@
+source_file,row_type,row_number,reason_codes,details,return_id,order_id,returned_on,reason,refund_amount
+returns_api.jsonl,line,151,NOT_ALLOWED,"reason: 'too_expensive' is not one of ['damaged', 'wrong_item', 'changed_mind', 'late_delivery', 'other']",R-100151,501877,2026-12-08,too_expensive,137.67
+returns_api.jsonl,line,167,MISSING_REQUIRED,refund_amount: required but empty,R-100167,501865,2026-12-12,other,
+returns_api.jsonl,line,207,BAD_DATE,"returned_on: expected a date written as 2026-12-31, got '2026/14/02'",R-100207,501993,2026/14/02,wrong_item,238.46
+returns_api.jsonl,line,225,MISSING_REQUIRED,refund_amount: required but empty,R-100225,501266,2026-12-12,damaged,
+returns_api.jsonl,line,376,NOT_ALLOWED,"reason: 'unknown' is not one of ['damaged', 'wrong_item', 'changed_mind', 'late_delivery', 'other']",R-100376,501065,2026-12-19,unknown,41.94

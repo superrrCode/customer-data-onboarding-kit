@@ -1,0 +1,27 @@
+source_file,row_type,row_number,reason_codes,details,customer_id,full_name,email,phone,signup_date,country,loyalty_tier
+customers_2026-12-01.csv,line,17,NOT_ALLOWED,"country: 'U.S.' is not one of ['IN', 'US', 'GB', 'DE', 'FR', 'ES', 'IE', 'AE', 'AU', 'CA']",10016,Siân Okafor,[redacted sha256:add0f46c485a],[redacted sha256:ac858a89dad8],2025-10-02,U.S.,platinum
+customers_2026-12-01.csv,line,42,MISSING_REQUIRED,email: required but empty,10041,Nuala Kowalski,,[redacted sha256:2f4ec1c39b8a],2024-12-03,DE,bronze
+customers_2026-12-01.csv,line,78,BAD_DATE,"signup_date: expected a date written as 2026-12-31, 31/12/2026, got '2026-13-01'",10077,Zoë O'Brien,[redacted sha256:f23a601cee6b],[redacted sha256:08e8df94ecb4],2026-13-01,DE,platinum
+customers_2026-12-01.csv,line,101,NOT_ALLOWED,"country: 'Atlantis' is not one of ['IN', 'US', 'GB', 'DE', 'FR', 'ES', 'IE', 'AE', 'AU', 'CA']",10100,Rahul Müller,[redacted sha256:b89a96b98525],[redacted sha256:526048515ea7],2025-05-14,Atlantis,silver
+customers_2026-12-01.csv,line,148,MISSING_REQUIRED,full_name: required but empty,10147,   ,[redacted sha256:4f42e03d89a3],[redacted sha256:6d3a1fc684c5],18/07/2022,IE,platinum
+customers_2026-12-01.csv,line,158,BAD_DATE,"signup_date: expected a date written as 2026-12-31, 31/12/2026, got 'yesterday'",10157,Aiko Haddad,[redacted sha256:6c2e67ff267f],[redacted sha256:4f20c43631f4],yesterday,FR,silver
+customers_2026-12-01.csv,line,215,BAD_FORMAT,email: (value hidden: personal data) doesn't match the expected format,10214,Ingrid Tanaka,[redacted sha256:420978b6b57d],[redacted sha256:2ecb3bd4c344],23/04/2025,GB,silver
+customers_2026-12-01.csv,line,246,BAD_FORMAT,email: (value hidden: personal data) doesn't match the expected format,10245,Kenji Rossi,[redacted sha256:0c104ff330a9],[redacted sha256:822e23240759],2022-05-03,GB,BRONZE
+customers_2026-12-01.csv,line,398,MISSING_REQUIRED,email: required but empty,10397,Aiko Johansson,,[redacted sha256:f38c8d4c8bc7],2024-06-17,IN,gold
+customers_2026-12-01.csv,line,443,MISSING_REQUIRED,email: required but empty,10442,Emma Okafor,,[redacted sha256:c8beb5832bb4],2023-03-05,US,bronze
+customers_2026-12-01.csv,line,511,NOT_ALLOWED,"country: 'XX' is not one of ['IN', 'US', 'GB', 'DE', 'FR', 'ES', 'IE', 'AE', 'AU', 'CA']",10510,Priya Novak,[redacted sha256:7c7207a4cd4b],[redacted sha256:0bc4b7fa6214],2026-03-11,XX,silver
+customers_2026-12-01.csv,line,582,BAD_DATE,"signup_date: expected a date written as 2026-12-31, 31/12/2026, got '12/31/2025'",10581,Noah Silva,[redacted sha256:51d6665a922a],[redacted sha256:bff22ca441f8],12/31/2025,AU,gold
+customers_2026-12-01.csv,line,623,BAD_DATE,"signup_date: expected a date written as 2026-12-31, 31/12/2026, got '31/02/2026'",10622,Chloé Johansson,[redacted sha256:1e9e37aef001],[redacted sha256:d8fd74eb8896],31/02/2026,IE,bronze
+customers_2026-12-01.csv,line,627,BAD_FORMAT,email: (value hidden: personal data) doesn't match the expected format,10626,Omar García,[redacted sha256:f09c9a4c51e2],[redacted sha256:cf78db9f96be],2022-10-19,ie,gold
+customers_2026-12-01.csv,line,644,BAD_DATE,"signup_date: expected a date written as 2026-12-31, 31/12/2026, got '0000-00-00'",10643,José Nair,[redacted sha256:05798a07a063],[redacted sha256:02e4f860ecf4],0000-00-00,DE,gold
+customers_2026-12-01.csv,line,701,MISSING_REQUIRED,email: required but empty,10700,Olivia Pillai,,[redacted sha256:87b18c0bef34],2024-08-22,AU,platinum
+customers_2026-12-01.csv,line,731,MISSING_REQUIRED,email: required but empty,10730,François Müller,,[redacted sha256:776601524b88],2024-08-28,IN,gold
+customers_2026-12-01.csv,line,786,MISSING_REQUIRED,full_name: required but empty,10785,   ,[redacted sha256:17a4bbc28225],[redacted sha256:70e9e9f49066],2023-07-25,ES,silver
+customers_2026-12-01.csv,line,794,MISSING_REQUIRED,email: required but empty,10793,Nuala Kowalski,,,2024-10-24,DE,silver
+customers_2026-12-01.csv,line,802,DUPLICATE_KEY,customer_id=10317 also used earlier in this file (row 318) with different values,10317,Omar García Jr,[redacted sha256:e40cf060ef13],[redacted sha256:11e8570dd550],2022-04-10,IE,platinum
+customers_2026-12-01.csv,line,803,DUPLICATE_KEY,customer_id=10561 also used earlier in this file (row 562) with different values,10561,Aiko Smith Jr,[redacted sha256:19d1825dd00b],[redacted sha256:d71f504c0ec4],2025-07-09,GB,silver
+customers_2026-12-01.csv,line,804,DUPLICATE_KEY,customer_id=10090 also used earlier in this file (row 91) with different values,10090,Fatima Novak Jr,[redacted sha256:73ed47459298],[redacted sha256:01d7330df1eb],2026-10-18,ES,gold
+customers_2026-12-01.csv,line,805,DUPLICATE_KEY,customer_id=10511 also used earlier in this file (row 512) with different values,10511,Priya García Jr,[redacted sha256:47ef5b698471],[redacted sha256:8d957bf7010c],2022-05-25,ES,gold
+customers_eu_export.csv,line,52,MISSING_REQUIRED,email: required but empty,20051,Zofia Haddad,NULL,[redacted sha256:edc98b7b97d6],2026-11-17,FR,
+customers_eu_export.csv,line,94,BAD_DATE,"signup_date: expected a date written as 2026-12-31, 31/12/2026, got '2026-02-30'",20093,François Smith,[redacted sha256:01d99a198af0],[redacted sha256:e18888dbaa30],2026-02-30,ES,
+customers_eu_export.csv,line,139,BAD_DATE,"signup_date: expected a date written as 2026-12-31, 31/12/2026, got '15.03.2025'",20138,Olivia Müller,[redacted sha256:eb8cb4ed1db6],[redacted sha256:d170a04727d0],15.03.2025,IE,

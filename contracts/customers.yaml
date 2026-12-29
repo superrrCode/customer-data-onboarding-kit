@@ -1,0 +1,42 @@
+dataset: customers
+description: One row per shopper account, exported from the retailer's CRM.
+load_order: 20
+file_patterns: ["customers*.csv"]
+primary_key: [customer_id]
+columns:
+  customer_id:
+    type: integer
+    required: true
+    min: 1
+    aliases: [cust_id, customerid]
+  full_name:
+    type: string
+    required: true
+    aliases: [name, customer_name]
+  email:
+    type: string
+    required: true
+    lowercase: true
+    pattern: '^[^@\s]+@[^@\s]+\.[a-z]{2,}$'
+    pii: hash
+    aliases: [e_mail, email_address]
+  phone:
+    type: string
+    pii: mask
+    aliases: [phone_number, mobile]
+    max_null_rate: 0.2
+  signup_date:
+    type: date
+    required: true
+    # Day-first, agreed with the customer. 03/04/2026 means 3 April, never 4 March.
+    formats: ["%Y-%m-%d", "%d/%m/%Y"]
+  country:
+    type: string
+    required: true
+    uppercase: true
+    allowed: [IN, US, GB, DE, FR, ES, IE, AE, AU, CA]
+  loyalty_tier:
+    type: string
+    lowercase: true
+    allowed: [bronze, silver, gold, platinum]
+    max_null_rate: 0.05

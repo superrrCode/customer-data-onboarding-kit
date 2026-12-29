@@ -1,0 +1,1365 @@
+{
+  "run_id": "demo-run-1",
+  "status": "completed",
+  "started_at": "2026-12-29T09:14:02Z",
+  "duration_seconds": 3.16,
+  "customer": "Larkspur & Pine Home Goods (fictional)",
+  "tool_version": "0.1.0",
+  "environment": {
+    "python": "3.13.18",
+    "duckdb": "2.0.1"
+  },
+  "inputs": {
+    "drop_dir": "demo/drop",
+    "database": "demo/output/warehouse.duckdb",
+    "api_base": "http://127.0.0.1:33453"
+  },
+  "totals": {
+    "files_received": 7,
+    "files_loaded": 6,
+    "files_skipped": 1,
+    "files_failed": 0,
+    "rows_read": 4813,
+    "rows_loaded": 4746,
+    "rows_inserted": 4739,
+    "rows_updated": 7,
+    "rows_quarantined": 59,
+    "exact_duplicates_removed": 8,
+    "rows_in_table": 4739
+  },
+  "datasets": {
+    "products": {
+      "files_received": 2,
+      "files_loaded": 2,
+      "files_skipped": 0,
+      "files_failed": 0,
+      "rows_read": 322,
+      "rows_loaded": 314,
+      "rows_inserted": 312,
+      "rows_updated": 2,
+      "rows_quarantined": 8,
+      "exact_duplicates_removed": 0,
+      "reason_counts": {
+        "BAD_TYPE": 1,
+        "DUPLICATE_KEY": 2,
+        "MISSING_REQUIRED": 2,
+        "NOT_ALLOWED": 2,
+        "OUT_OF_RANGE": 1
+      },
+      "rows_in_table": 312
+    },
+    "customers": {
+      "files_received": 3,
+      "files_loaded": 2,
+      "files_skipped": 1,
+      "files_failed": 0,
+      "rows_read": 1062,
+      "rows_loaded": 1033,
+      "rows_inserted": 1028,
+      "rows_updated": 5,
+      "rows_quarantined": 26,
+      "exact_duplicates_removed": 3,
+      "reason_counts": {
+        "BAD_DATE": 7,
+        "BAD_FORMAT": 3,
+        "DUPLICATE_KEY": 4,
+        "MISSING_REQUIRED": 9,
+        "NOT_ALLOWED": 3
+      },
+      "rows_in_table": 1028
+    },
+    "orders": {
+      "files_received": 1,
+      "files_loaded": 1,
+      "files_skipped": 0,
+      "files_failed": 0,
+      "rows_read": 3009,
+      "rows_loaded": 2984,
+      "rows_inserted": 2984,
+      "rows_updated": 0,
+      "rows_quarantined": 20,
+      "exact_duplicates_removed": 5,
+      "reason_counts": {
+        "BAD_DATE": 2,
+        "BAD_RECORD": 1,
+        "BAD_TYPE": 5,
+        "DUPLICATE_KEY": 3,
+        "MISSING_REQUIRED": 3,
+        "NOT_ALLOWED": 3,
+        "OUT_OF_RANGE": 3
+      },
+      "rows_in_table": 2984
+    },
+    "returns": {
+      "files_received": 1,
+      "files_loaded": 1,
+      "files_skipped": 0,
+      "files_failed": 0,
+      "rows_read": 420,
+      "rows_loaded": 415,
+      "rows_inserted": 415,
+      "rows_updated": 0,
+      "rows_quarantined": 5,
+      "exact_duplicates_removed": 0,
+      "reason_counts": {
+        "BAD_DATE": 1,
+        "MISSING_REQUIRED": 2,
+        "NOT_ALLOWED": 2
+      },
+      "rows_in_table": 415
+    }
+  },
+  "files": [
+    {
+      "file": "products.parquet",
+      "origin": "drop",
+      "dataset": "products",
+      "format": "parquet",
+      "size_bytes": 7723,
+      "sha256": "704f43d6c1b48f111ca9f02b2fb7b9beeb361b576e9de19858c8893d3b2f6753",
+      "status": "loaded",
+      "encoding": null,
+      "delimiter": null,
+      "row_label": "record",
+      "rows_read": 302,
+      "rows_loaded": 295,
+      "rows_inserted": 295,
+      "rows_updated": 0,
+      "rows_quarantined": 7,
+      "exact_duplicates_removed": 0,
+      "reason_counts": {
+        "DUPLICATE_KEY": 2,
+        "MISSING_REQUIRED": 2,
+        "NOT_ALLOWED": 2,
+        "OUT_OF_RANGE": 1
+      },
+      "columns_renamed": [],
+      "unknown_columns": [],
+      "header_conflicts": [],
+      "missing_optional_columns": [],
+      "missing_required_columns": [],
+      "checksum": "295:54e09a38c5f7b670",
+      "quarantine_samples": [
+        {
+          "row": 9,
+          "reasons": [
+            "OUT_OF_RANGE"
+          ],
+          "details": [
+            "unit_price: -19.99 is below the minimum 0"
+          ],
+          "detail_codes": [
+            "OUT_OF_RANGE"
+          ],
+          "key": {
+            "sku": "LP-10009"
+          }
+        },
+        {
+          "row": 47,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "sku: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "sku": null
+          }
+        },
+        {
+          "row": 75,
+          "reasons": [
+            "NOT_ALLOWED"
+          ],
+          "details": [
+            "category: 'lamps' is not one of ['furniture', 'lighting', 'textiles', 'kitchen', 'decor', 'outdoor']"
+          ],
+          "detail_codes": [
+            "NOT_ALLOWED"
+          ],
+          "key": {
+            "sku": "LP-10075"
+          }
+        },
+        {
+          "row": 77,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "sku: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "sku": null
+          }
+        },
+        {
+          "row": 240,
+          "reasons": [
+            "NOT_ALLOWED"
+          ],
+          "details": [
+            "category: 'misc' is not one of ['furniture', 'lighting', 'textiles', 'kitchen', 'decor', 'outdoor']"
+          ],
+          "detail_codes": [
+            "NOT_ALLOWED"
+          ],
+          "key": {
+            "sku": "LP-10240"
+          }
+        },
+        {
+          "row": 301,
+          "reasons": [
+            "DUPLICATE_KEY"
+          ],
+          "details": [
+            "sku=LP-10105 also used earlier in this file (row 105) with different values"
+          ],
+          "detail_codes": [
+            "DUPLICATE_KEY"
+          ],
+          "key": {
+            "sku": "LP-10105"
+          }
+        },
+        {
+          "row": 302,
+          "reasons": [
+            "DUPLICATE_KEY"
+          ],
+          "details": [
+            "sku=LP-10195 also used earlier in this file (row 195) with different values"
+          ],
+          "detail_codes": [
+            "DUPLICATE_KEY"
+          ],
+          "key": {
+            "sku": "LP-10195"
+          }
+        }
+      ]
+    },
+    {
+      "file": "products_addendum.json",
+      "origin": "drop",
+      "dataset": "products",
+      "format": "json",
+      "size_bytes": 3575,
+      "sha256": "37d6a7f9ad95d0464dbdb83724c8c22c5673f5b00099994f4d85897a9a7ca767",
+      "status": "loaded",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "row_label": "record",
+      "rows_read": 20,
+      "rows_loaded": 19,
+      "rows_inserted": 17,
+      "rows_updated": 2,
+      "rows_quarantined": 1,
+      "exact_duplicates_removed": 0,
+      "reason_counts": {
+        "BAD_TYPE": 1
+      },
+      "columns_renamed": [
+        [
+          "product_name",
+          "name"
+        ],
+        [
+          "price",
+          "unit_price"
+        ],
+        [
+          "is_active",
+          "active"
+        ]
+      ],
+      "unknown_columns": [],
+      "header_conflicts": [],
+      "missing_optional_columns": [],
+      "missing_required_columns": [],
+      "checksum": "19:ab42f91f66f15695",
+      "quarantine_samples": [
+        {
+          "row": 8,
+          "reasons": [
+            "BAD_TYPE"
+          ],
+          "details": [
+            "active: expected yes/no or true/false, got 'maybe'"
+          ],
+          "detail_codes": [
+            "BAD_TYPE"
+          ],
+          "key": {
+            "sku": "LP-20008"
+          }
+        }
+      ]
+    },
+    {
+      "file": "customers_2026-12-01.csv",
+      "origin": "drop",
+      "dataset": "customers",
+      "format": "csv",
+      "size_bytes": 67242,
+      "sha256": "9daea7cedbf804c02ffd75d1f1db6de7ca0762c98517807fafb13acd4fbcedf4",
+      "status": "loaded",
+      "encoding": "cp1252",
+      "delimiter": ",",
+      "row_label": "line",
+      "rows_read": 807,
+      "rows_loaded": 781,
+      "rows_inserted": 781,
+      "rows_updated": 0,
+      "rows_quarantined": 23,
+      "exact_duplicates_removed": 3,
+      "reason_counts": {
+        "BAD_DATE": 5,
+        "BAD_FORMAT": 3,
+        "DUPLICATE_KEY": 4,
+        "MISSING_REQUIRED": 8,
+        "NOT_ALLOWED": 3
+      },
+      "columns_renamed": [],
+      "unknown_columns": [],
+      "header_conflicts": [],
+      "missing_optional_columns": [],
+      "missing_required_columns": [],
+      "checksum": "781:64fd7d5984252529",
+      "quarantine_samples": [
+        {
+          "row": 17,
+          "reasons": [
+            "NOT_ALLOWED"
+          ],
+          "details": [
+            "country: 'U.S.' is not one of ['IN', 'US', 'GB', 'DE', 'FR', 'ES', 'IE', 'AE', 'AU', 'CA']"
+          ],
+          "detail_codes": [
+            "NOT_ALLOWED"
+          ],
+          "key": {
+            "customer_id": "10016"
+          }
+        },
+        {
+          "row": 42,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "email: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "customer_id": "10041"
+          }
+        },
+        {
+          "row": 78,
+          "reasons": [
+            "BAD_DATE"
+          ],
+          "details": [
+            "signup_date: expected a date written as 2026-12-31, 31/12/2026, got '2026-13-01'"
+          ],
+          "detail_codes": [
+            "BAD_DATE"
+          ],
+          "key": {
+            "customer_id": "10077"
+          }
+        },
+        {
+          "row": 101,
+          "reasons": [
+            "NOT_ALLOWED"
+          ],
+          "details": [
+            "country: 'Atlantis' is not one of ['IN', 'US', 'GB', 'DE', 'FR', 'ES', 'IE', 'AE', 'AU', 'CA']"
+          ],
+          "detail_codes": [
+            "NOT_ALLOWED"
+          ],
+          "key": {
+            "customer_id": "10100"
+          }
+        },
+        {
+          "row": 148,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "full_name: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "customer_id": "10147"
+          }
+        },
+        {
+          "row": 158,
+          "reasons": [
+            "BAD_DATE"
+          ],
+          "details": [
+            "signup_date: expected a date written as 2026-12-31, 31/12/2026, got 'yesterday'"
+          ],
+          "detail_codes": [
+            "BAD_DATE"
+          ],
+          "key": {
+            "customer_id": "10157"
+          }
+        },
+        {
+          "row": 215,
+          "reasons": [
+            "BAD_FORMAT"
+          ],
+          "details": [
+            "email: (value hidden: personal data) doesn't match the expected format"
+          ],
+          "detail_codes": [
+            "BAD_FORMAT"
+          ],
+          "key": {
+            "customer_id": "10214"
+          }
+        },
+        {
+          "row": 246,
+          "reasons": [
+            "BAD_FORMAT"
+          ],
+          "details": [
+            "email: (value hidden: personal data) doesn't match the expected format"
+          ],
+          "detail_codes": [
+            "BAD_FORMAT"
+          ],
+          "key": {
+            "customer_id": "10245"
+          }
+        },
+        {
+          "row": 398,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "email: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "customer_id": "10397"
+          }
+        },
+        {
+          "row": 443,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "email: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "customer_id": "10442"
+          }
+        },
+        {
+          "row": 511,
+          "reasons": [
+            "NOT_ALLOWED"
+          ],
+          "details": [
+            "country: 'XX' is not one of ['IN', 'US', 'GB', 'DE', 'FR', 'ES', 'IE', 'AE', 'AU', 'CA']"
+          ],
+          "detail_codes": [
+            "NOT_ALLOWED"
+          ],
+          "key": {
+            "customer_id": "10510"
+          }
+        },
+        {
+          "row": 582,
+          "reasons": [
+            "BAD_DATE"
+          ],
+          "details": [
+            "signup_date: expected a date written as 2026-12-31, 31/12/2026, got '12/31/2025'"
+          ],
+          "detail_codes": [
+            "BAD_DATE"
+          ],
+          "key": {
+            "customer_id": "10581"
+          }
+        },
+        {
+          "row": 623,
+          "reasons": [
+            "BAD_DATE"
+          ],
+          "details": [
+            "signup_date: expected a date written as 2026-12-31, 31/12/2026, got '31/02/2026'"
+          ],
+          "detail_codes": [
+            "BAD_DATE"
+          ],
+          "key": {
+            "customer_id": "10622"
+          }
+        },
+        {
+          "row": 627,
+          "reasons": [
+            "BAD_FORMAT"
+          ],
+          "details": [
+            "email: (value hidden: personal data) doesn't match the expected format"
+          ],
+          "detail_codes": [
+            "BAD_FORMAT"
+          ],
+          "key": {
+            "customer_id": "10626"
+          }
+        },
+        {
+          "row": 644,
+          "reasons": [
+            "BAD_DATE"
+          ],
+          "details": [
+            "signup_date: expected a date written as 2026-12-31, 31/12/2026, got '0000-00-00'"
+          ],
+          "detail_codes": [
+            "BAD_DATE"
+          ],
+          "key": {
+            "customer_id": "10643"
+          }
+        },
+        {
+          "row": 701,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "email: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "customer_id": "10700"
+          }
+        },
+        {
+          "row": 731,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "email: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "customer_id": "10730"
+          }
+        },
+        {
+          "row": 786,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "full_name: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "customer_id": "10785"
+          }
+        },
+        {
+          "row": 794,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "email: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "customer_id": "10793"
+          }
+        },
+        {
+          "row": 802,
+          "reasons": [
+            "DUPLICATE_KEY"
+          ],
+          "details": [
+            "customer_id=10317 also used earlier in this file (row 318) with different values"
+          ],
+          "detail_codes": [
+            "DUPLICATE_KEY"
+          ],
+          "key": {
+            "customer_id": "10317"
+          }
+        },
+        {
+          "row": 803,
+          "reasons": [
+            "DUPLICATE_KEY"
+          ],
+          "details": [
+            "customer_id=10561 also used earlier in this file (row 562) with different values"
+          ],
+          "detail_codes": [
+            "DUPLICATE_KEY"
+          ],
+          "key": {
+            "customer_id": "10561"
+          }
+        },
+        {
+          "row": 804,
+          "reasons": [
+            "DUPLICATE_KEY"
+          ],
+          "details": [
+            "customer_id=10090 also used earlier in this file (row 91) with different values"
+          ],
+          "detail_codes": [
+            "DUPLICATE_KEY"
+          ],
+          "key": {
+            "customer_id": "10090"
+          }
+        },
+        {
+          "row": 805,
+          "reasons": [
+            "DUPLICATE_KEY"
+          ],
+          "details": [
+            "customer_id=10511 also used earlier in this file (row 512) with different values"
+          ],
+          "detail_codes": [
+            "DUPLICATE_KEY"
+          ],
+          "key": {
+            "customer_id": "10511"
+          }
+        }
+      ]
+    },
+    {
+      "file": "customers_2026-12-01_copy.csv",
+      "origin": "drop",
+      "dataset": "customers",
+      "format": "csv",
+      "size_bytes": 67242,
+      "sha256": "9daea7cedbf804c02ffd75d1f1db6de7ca0762c98517807fafb13acd4fbcedf4",
+      "status": "skipped_duplicate_content",
+      "detail": "same content as 'customers_2026-12-01.csv' loaded in demo-run-1"
+    },
+    {
+      "file": "customers_eu_export.csv",
+      "origin": "drop",
+      "dataset": "customers",
+      "format": "csv",
+      "size_bytes": 21122,
+      "sha256": "18921d8ab5d4497d238971e6d8cdd1ca8371795988ddc67d402f9bc61b68a61c",
+      "status": "loaded",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "row_label": "line",
+      "rows_read": 255,
+      "rows_loaded": 252,
+      "rows_inserted": 247,
+      "rows_updated": 5,
+      "rows_quarantined": 3,
+      "exact_duplicates_removed": 0,
+      "reason_counts": {
+        "BAD_DATE": 2,
+        "MISSING_REQUIRED": 1
+      },
+      "columns_renamed": [
+        [
+          "Customer ID",
+          "customer_id"
+        ],
+        [
+          "customer_name",
+          "full_name"
+        ],
+        [
+          "e_mail",
+          "email"
+        ]
+      ],
+      "unknown_columns": [
+        "marketing_opt_in"
+      ],
+      "header_conflicts": [],
+      "missing_optional_columns": [
+        "loyalty_tier"
+      ],
+      "missing_required_columns": [],
+      "checksum": "252:198df052f040e94a",
+      "quarantine_samples": [
+        {
+          "row": 52,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "email: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "customer_id": "20051"
+          }
+        },
+        {
+          "row": 94,
+          "reasons": [
+            "BAD_DATE"
+          ],
+          "details": [
+            "signup_date: expected a date written as 2026-12-31, 31/12/2026, got '2026-02-30'"
+          ],
+          "detail_codes": [
+            "BAD_DATE"
+          ],
+          "key": {
+            "customer_id": "20093"
+          }
+        },
+        {
+          "row": 139,
+          "reasons": [
+            "BAD_DATE"
+          ],
+          "details": [
+            "signup_date: expected a date written as 2026-12-31, 31/12/2026, got '15.03.2025'"
+          ],
+          "detail_codes": [
+            "BAD_DATE"
+          ],
+          "key": {
+            "customer_id": "20138"
+          }
+        }
+      ]
+    },
+    {
+      "file": "orders_2026-12.jsonl",
+      "origin": "drop",
+      "dataset": "orders",
+      "format": "jsonl",
+      "size_bytes": 472956,
+      "sha256": "3418c8efce42729cd3448fff25e2905f9e29b03565794a106f928678e9d158cb",
+      "status": "loaded",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "row_label": "line",
+      "rows_read": 3009,
+      "rows_loaded": 2984,
+      "rows_inserted": 2984,
+      "rows_updated": 0,
+      "rows_quarantined": 20,
+      "exact_duplicates_removed": 5,
+      "reason_counts": {
+        "BAD_DATE": 2,
+        "BAD_RECORD": 1,
+        "BAD_TYPE": 5,
+        "DUPLICATE_KEY": 3,
+        "MISSING_REQUIRED": 3,
+        "NOT_ALLOWED": 3,
+        "OUT_OF_RANGE": 3
+      },
+      "columns_renamed": [],
+      "unknown_columns": [],
+      "header_conflicts": [],
+      "missing_optional_columns": [],
+      "missing_required_columns": [],
+      "checksum": "2984:0ae9a7df1369b2f7",
+      "quarantine_samples": [
+        {
+          "row": 6,
+          "reasons": [
+            "BAD_TYPE"
+          ],
+          "details": [
+            "amount: expected a number like 49.90, got 'twelve'"
+          ],
+          "detail_codes": [
+            "BAD_TYPE"
+          ],
+          "key": {
+            "order_id": 500006
+          }
+        },
+        {
+          "row": 110,
+          "reasons": [
+            "BAD_TYPE"
+          ],
+          "details": [
+            "amount: expected a number like 49.90, got 'abc'"
+          ],
+          "detail_codes": [
+            "BAD_TYPE"
+          ],
+          "key": {
+            "order_id": 500110
+          }
+        },
+        {
+          "row": 137,
+          "reasons": [
+            "NOT_ALLOWED"
+          ],
+          "details": [
+            "status: 'lost' is not one of ['placed', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']"
+          ],
+          "detail_codes": [
+            "NOT_ALLOWED"
+          ],
+          "key": {
+            "order_id": 500137
+          }
+        },
+        {
+          "row": 306,
+          "reasons": [
+            "OUT_OF_RANGE"
+          ],
+          "details": [
+            "amount: -351.33 is below the minimum 0"
+          ],
+          "detail_codes": [
+            "OUT_OF_RANGE"
+          ],
+          "key": {
+            "order_id": 500306
+          }
+        },
+        {
+          "row": 803,
+          "reasons": [
+            "BAD_TYPE"
+          ],
+          "details": [
+            "amount: expected a number like 49.90, got '12,50'"
+          ],
+          "detail_codes": [
+            "BAD_TYPE"
+          ],
+          "key": {
+            "order_id": 500803
+          }
+        },
+        {
+          "row": 1234,
+          "reasons": [
+            "BAD_RECORD"
+          ],
+          "details": [
+            "invalid JSON: Expecting property name enclosed in double quotes at column 98"
+          ],
+          "detail_codes": [
+            "BAD_RECORD"
+          ],
+          "key": {}
+        },
+        {
+          "row": 1372,
+          "reasons": [
+            "NOT_ALLOWED"
+          ],
+          "details": [
+            "status: 'pending_review' is not one of ['placed', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']"
+          ],
+          "detail_codes": [
+            "NOT_ALLOWED"
+          ],
+          "key": {
+            "order_id": 501371
+          }
+        },
+        {
+          "row": 1401,
+          "reasons": [
+            "BAD_TYPE"
+          ],
+          "details": [
+            "amount: expected a number, got a nested object, got {'value': 3}"
+          ],
+          "detail_codes": [
+            "BAD_TYPE"
+          ],
+          "key": {
+            "order_id": 501400
+          }
+        },
+        {
+          "row": 1587,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "ordered_at: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "order_id": 501586
+          }
+        },
+        {
+          "row": 1631,
+          "reasons": [
+            "BAD_DATE"
+          ],
+          "details": [
+            "ordered_at: expected a date and time like 2026-12-01T14:30:00Z, got '2026-12-32T10:00:00Z'"
+          ],
+          "detail_codes": [
+            "BAD_DATE"
+          ],
+          "key": {
+            "order_id": 501630
+          }
+        },
+        {
+          "row": 1739,
+          "reasons": [
+            "NOT_ALLOWED"
+          ],
+          "details": [
+            "status: 'shipped?' is not one of ['placed', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']"
+          ],
+          "detail_codes": [
+            "NOT_ALLOWED"
+          ],
+          "key": {
+            "order_id": 501738
+          }
+        },
+        {
+          "row": 2020,
+          "reasons": [
+            "BAD_TYPE"
+          ],
+          "details": [
+            "items_count: expected a whole number, got '2.5'"
+          ],
+          "detail_codes": [
+            "BAD_TYPE"
+          ],
+          "key": {
+            "order_id": 502019
+          }
+        },
+        {
+          "row": 2115,
+          "reasons": [
+            "OUT_OF_RANGE"
+          ],
+          "details": [
+            "amount: -282.57 is below the minimum 0"
+          ],
+          "detail_codes": [
+            "OUT_OF_RANGE"
+          ],
+          "key": {
+            "order_id": 502114
+          }
+        },
+        {
+          "row": 2225,
+          "reasons": [
+            "BAD_DATE"
+          ],
+          "details": [
+            "ordered_at: expected a date and time like 2026-12-01T14:30:00Z, got 'last tuesday'"
+          ],
+          "detail_codes": [
+            "BAD_DATE"
+          ],
+          "key": {
+            "order_id": 502224
+          }
+        },
+        {
+          "row": 2645,
+          "reasons": [
+            "OUT_OF_RANGE"
+          ],
+          "details": [
+            "amount: -213.87 is below the minimum 0"
+          ],
+          "detail_codes": [
+            "OUT_OF_RANGE"
+          ],
+          "key": {
+            "order_id": 502644
+          }
+        },
+        {
+          "row": 2939,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "ordered_at: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "order_id": 502938
+          }
+        },
+        {
+          "row": 2986,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "ordered_at: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "order_id": 502985
+          }
+        },
+        {
+          "row": 3002,
+          "reasons": [
+            "DUPLICATE_KEY"
+          ],
+          "details": [
+            "order_id=501549 also used earlier in this file (row 1550) with different values"
+          ],
+          "detail_codes": [
+            "DUPLICATE_KEY"
+          ],
+          "key": {
+            "order_id": 501549
+          }
+        },
+        {
+          "row": 3003,
+          "reasons": [
+            "DUPLICATE_KEY"
+          ],
+          "details": [
+            "order_id=501252 also used earlier in this file (row 1253) with different values"
+          ],
+          "detail_codes": [
+            "DUPLICATE_KEY"
+          ],
+          "key": {
+            "order_id": 501252
+          }
+        },
+        {
+          "row": 3004,
+          "reasons": [
+            "DUPLICATE_KEY"
+          ],
+          "details": [
+            "order_id=501934 also used earlier in this file (row 1935) with different values"
+          ],
+          "detail_codes": [
+            "DUPLICATE_KEY"
+          ],
+          "key": {
+            "order_id": 501934
+          }
+        }
+      ]
+    },
+    {
+      "file": "returns_api.jsonl",
+      "origin": "api",
+      "dataset": "returns",
+      "format": "jsonl",
+      "size_bytes": 51868,
+      "sha256": "fbc72c2827c23315e0f6b30bcac612fa77f6d591516abcdb87a15afe6b631e50",
+      "status": "loaded",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "row_label": "line",
+      "rows_read": 420,
+      "rows_loaded": 415,
+      "rows_inserted": 415,
+      "rows_updated": 0,
+      "rows_quarantined": 5,
+      "exact_duplicates_removed": 0,
+      "reason_counts": {
+        "BAD_DATE": 1,
+        "MISSING_REQUIRED": 2,
+        "NOT_ALLOWED": 2
+      },
+      "columns_renamed": [],
+      "unknown_columns": [],
+      "header_conflicts": [],
+      "missing_optional_columns": [],
+      "missing_required_columns": [],
+      "checksum": "415:aaf1bfa0813f447a",
+      "quarantine_samples": [
+        {
+          "row": 151,
+          "reasons": [
+            "NOT_ALLOWED"
+          ],
+          "details": [
+            "reason: 'too_expensive' is not one of ['damaged', 'wrong_item', 'changed_mind', 'late_delivery', 'other']"
+          ],
+          "detail_codes": [
+            "NOT_ALLOWED"
+          ],
+          "key": {
+            "return_id": "R-100151"
+          }
+        },
+        {
+          "row": 167,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "refund_amount: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "return_id": "R-100167"
+          }
+        },
+        {
+          "row": 207,
+          "reasons": [
+            "BAD_DATE"
+          ],
+          "details": [
+            "returned_on: expected a date written as 2026-12-31, got '2026/14/02'"
+          ],
+          "detail_codes": [
+            "BAD_DATE"
+          ],
+          "key": {
+            "return_id": "R-100207"
+          }
+        },
+        {
+          "row": 225,
+          "reasons": [
+            "MISSING_REQUIRED"
+          ],
+          "details": [
+            "refund_amount: required but empty"
+          ],
+          "detail_codes": [
+            "MISSING_REQUIRED"
+          ],
+          "key": {
+            "return_id": "R-100225"
+          }
+        },
+        {
+          "row": 376,
+          "reasons": [
+            "NOT_ALLOWED"
+          ],
+          "details": [
+            "reason: 'unknown' is not one of ['damaged', 'wrong_item', 'changed_mind', 'late_delivery', 'other']"
+          ],
+          "detail_codes": [
+            "NOT_ALLOWED"
+          ],
+          "key": {
+            "return_id": "R-100376"
+          }
+        }
+      ]
+    },
+    {
+      "file": "README_from_customer.txt",
+      "origin": "drop",
+      "dataset": null,
+      "format": null,
+      "size_bytes": 97,
+      "sha256": "db93b5b20415bfa1001a0ec4ce0cdc9d82bdea6f6b79c58b22b50b1a48961901",
+      "status": "unrecognized",
+      "detail": "unsupported file type '.txt'"
+    }
+  ],
+  "api": [
+    {
+      "dataset": "returns",
+      "status": "complete",
+      "pages": 9,
+      "records": 420,
+      "resumed_from_page": null,
+      "error": null,
+      "landing_file": "returns_api.jsonl",
+      "requests": 14,
+      "retries": 5,
+      "waited_seconds": 1.06,
+      "status_counts": {
+        "200": 10,
+        "429": 2,
+        "500": 1,
+        "503": 1,
+        "bad_body": 1
+      },
+      "events": [
+        "HTTP 429 on /v1/returns cursor=eyJvIjogNTB9; retry 1 in 0.20s",
+        "HTTP 500 on /v1/returns cursor=eyJvIjogMTAwfQ; retry 1 in 0.17s",
+        "unreadable response body (JSONDecodeError) on /v1/returns cursor=eyJvIjogMTAwfQ; retry 2 in 0.29s",
+        "HTTP 503 on /v1/returns cursor=eyJvIjogMTUwfQ; retry 1 in 0.21s",
+        "HTTP 429 on /v1/returns cursor=eyJvIjogMjAwfQ; retry 1 in 0.20s"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "dataset": "products",
+      "name": "ledger_balance",
+      "status": "pass",
+      "detail": "312 rows in table, manifest says 312 inserted"
+    },
+    {
+      "dataset": "products",
+      "name": "key_unique",
+      "status": "pass",
+      "detail": "0 duplicated values of (sku)"
+    },
+    {
+      "dataset": "customers",
+      "name": "ledger_balance",
+      "status": "pass",
+      "detail": "1028 rows in table, manifest says 1028 inserted"
+    },
+    {
+      "dataset": "customers",
+      "name": "key_unique",
+      "status": "pass",
+      "detail": "0 duplicated values of (customer_id)"
+    },
+    {
+      "dataset": "customers",
+      "name": "null_rate:phone_masked",
+      "status": "pass",
+      "detail": "8.4% empty (limit 20%, 86 of 1028)"
+    },
+    {
+      "dataset": "customers",
+      "name": "null_rate:loyalty_tier",
+      "status": "warn",
+      "detail": "24.0% empty (limit 5%, 247 of 1028)"
+    },
+    {
+      "dataset": "orders",
+      "name": "ledger_balance",
+      "status": "pass",
+      "detail": "2984 rows in table, manifest says 2984 inserted"
+    },
+    {
+      "dataset": "orders",
+      "name": "key_unique",
+      "status": "pass",
+      "detail": "0 duplicated values of (order_id)"
+    },
+    {
+      "dataset": "orders",
+      "name": "fk:customer_id",
+      "status": "warn",
+      "detail": "7 rows have a customer_id with no matching row in customers (e.g. 99001, 99002, 99003, 99004, 99005)"
+    },
+    {
+      "dataset": "returns",
+      "name": "ledger_balance",
+      "status": "pass",
+      "detail": "415 rows in table, manifest says 415 inserted"
+    },
+    {
+      "dataset": "returns",
+      "name": "key_unique",
+      "status": "pass",
+      "detail": "0 duplicated values of (return_id)"
+    },
+    {
+      "dataset": "returns",
+      "name": "fk:order_id",
+      "status": "pass",
+      "detail": "0 rows have a order_id with no matching row in orders"
+    }
+  ],
+  "pii": {
+    "salt_source": "demo-default",
+    "hashed_columns": [
+      "customers.email -> email_sha256"
+    ],
+    "masked_columns": [
+      "customers.phone -> phone_masked"
+    ]
+  },
+  "interrupted_runs_found": [],
+  "log": [
+    "API returns: complete, 9 pages, 420 records, 5 retries"
+  ],
+  "outputs": {
+    "run_dir": "demo/output/runs/demo-run-1",
+    "summary_json": "demo/output/runs/demo-run-1/summary.json",
+    "customer_update": "demo/output/runs/demo-run-1/customer_update.md",
+    "internal_log": "demo/output/runs/demo-run-1/internal_log.md",
+    "chart": "demo/output/runs/demo-run-1/run_summary.png",
+    "quarantine_files": [
+      "demo/output/runs/demo-run-1/quarantine/products.csv",
+      "demo/output/runs/demo-run-1/quarantine/customers.csv",
+      "demo/output/runs/demo-run-1/quarantine/orders.csv",
+      "demo/output/runs/demo-run-1/quarantine/returns.csv"
+    ]
+  }
+}

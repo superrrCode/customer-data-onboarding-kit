@@ -1,0 +1,32 @@
+dataset: products
+description: Product catalogue. Arrives as a Parquet export plus occasional JSON top-ups.
+load_order: 10
+file_patterns: ["products*.parquet", "products*.json", "products*.csv"]
+primary_key: [sku]
+columns:
+  sku:
+    type: string
+    required: true
+    uppercase: true
+    pattern: '^LP-\d{5}$'
+  name:
+    type: string
+    required: true
+    aliases: [product_name, title]
+  category:
+    type: string
+    required: true
+    lowercase: true
+    allowed: [furniture, lighting, textiles, kitchen, decor, outdoor]
+  unit_price:
+    type: decimal
+    scale: 2
+    required: true
+    min: 0
+    aliases: [price, list_price]
+  active:
+    type: boolean
+    aliases: [is_active, enabled]
+  launched_on:
+    type: date
+    formats: ["%Y-%m-%d"]

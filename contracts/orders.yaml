@@ -1,0 +1,40 @@
+dataset: orders
+description: Web shop orders, exported nightly as JSON Lines.
+load_order: 30
+file_patterns: ["orders*.jsonl", "orders*.json", "orders*.csv"]
+primary_key: [order_id]
+columns:
+  order_id:
+    type: integer
+    required: true
+    min: 1
+  customer_id:
+    type: integer
+    required: true
+  ordered_at:
+    type: timestamp
+    required: true
+    aliases: [order_ts, created_at]
+  amount:
+    type: decimal
+    scale: 2
+    required: true
+    min: 0
+    aliases: [total, order_total]
+  currency:
+    type: string
+    required: true
+    uppercase: true
+    allowed: [USD, EUR, GBP, INR]
+  status:
+    type: string
+    required: true
+    lowercase: true
+    allowed: [placed, paid, shipped, delivered, cancelled, refunded]
+  items_count:
+    type: integer
+    min: 1
+    max: 500
+foreign_keys:
+  - column: customer_id
+    references: customers.customer_id
